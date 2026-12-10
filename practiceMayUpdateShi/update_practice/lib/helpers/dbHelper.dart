@@ -14,7 +14,7 @@ class Dbhelper {
   static Future<Database> openDb() async {
     var path = join(await getDatabasesPath(), dbName);
     var sql =
-        '''CREATE IF NOT EXISTS $tbName($colId INTEGER PRIMARY KEY AUTOINCREMENT, $colName TEXT);''';
+        '''CREATE TABLE IF NOT EXISTS $tbName($colId INTEGER PRIMARY KEY AUTOINCREMENT, $colName TEXT);''';
     var database = await openDatabase(
       path,
       version: dbVersion,
